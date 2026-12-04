@@ -147,3 +147,36 @@ class Baz
 	}
 
 }
+
+class InArrayMembership
+{
+
+	/**
+	 * @param array<string> $enabledNames
+	 * @param array<string> $supportedNames
+	 */
+	public function allInArray(array $enabledNames, array $supportedNames): void
+	{
+		Assert::allInArray($enabledNames, $supportedNames);
+	}
+
+	/**
+	 * @param array<int> $values
+	 * @param array<int|string> $allowed
+	 */
+	public function allInArraySubtype(array $values, array $allowed): void
+	{
+		Assert::allInArray($values, $allowed);
+	}
+
+	/**
+	 * @param array<int|string> $values
+	 * @param array<int> $allowed
+	 */
+	public function allInArrayNarrowing(array $values, array $allowed): void
+	{
+		Assert::allInArray($values, $allowed);
+		Assert::allInteger($values);
+	}
+
+}
