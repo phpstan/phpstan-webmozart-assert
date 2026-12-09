@@ -6,19 +6,10 @@ class Assert
 {
 
 	/**
-	 * @psalm-pure
-	 *
+	 * @phpstan-phpdoc-additive
 	 * @param mixed $array
-	 *
 	 * @return non-empty-array<string, mixed>
-	 *
-	 * @throws InvalidArgumentException
 	 */
-	public static function isNonEmptyMap($array, string $message = ''): array;
-
-}
-
-class InvalidArgumentException extends \InvalidArgumentException
-{
+	public static function isNonEmptyMap($array, $message = '');
 
 }

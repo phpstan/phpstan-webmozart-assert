@@ -2,25 +2,19 @@
 
 namespace Webmozart\Assert;
 
-use InvalidArgumentException;
-
 class Assert
 {
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param mixed $array
-	 * @param string $message
-	 *
-	 * @throws InvalidArgumentException
 	 */
-	public static function isMap($array, $message = ''): void;
+	public static function isMap($array, $message = '');
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param mixed $array
-	 * @param string $message
-	 *
-	 * @throws InvalidArgumentException
 	 */
-	public static function isNonEmptyMap($array, $message = ''): void;
+	public static function isNonEmptyMap($array, $message = '');
 
 }
