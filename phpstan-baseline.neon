@@ -11,6 +11,11 @@ parameters:
 			path: tests/Type/WebMozartAssert/ImpossibleCheckTypeMethodCallRuleTest.php
 
 		-
+			message: "#^Accessing PHPStan\\\\Rules\\\\Methods\\\\CallStaticMethodsRule\\:\\:class is not covered by backward compatibility promise\\. The class might change in a minor PHPStan version\\.$#"
+			count: 1
+			path: tests/Type/WebMozartAssert/CallStaticMethodsRuleTest.php
+
+		-
 			message: "#^Accessing PHPStan\\\\Rules\\\\Methods\\\\ReturnTypeRule\\:\\:class is not covered by backward compatibility promise\\. The class might change in a minor PHPStan version\\.$#"
 			count: 1
 			path: tests/Type/WebMozartAssert/MethodReturnTypeRuleTest.php
