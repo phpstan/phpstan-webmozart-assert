@@ -38,6 +38,7 @@ use PHPStan\Reflection\ReflectionProvider;
 use PHPStan\ShouldNotHappenException;
 use PHPStan\Type\ArrayType;
 use PHPStan\Type\Constant\ConstantArrayTypeBuilder;
+use PHPStan\Type\Generic\TemplateType;
 use PHPStan\Type\IterableType;
 use PHPStan\Type\MixedType;
 use PHPStan\Type\NeverType;
@@ -363,7 +364,12 @@ class AssertTypeSpecifyingExtension implements StaticMethodTypeSpecifyingExtensi
 				),
 				'isInstanceOf' => static function (Scope $scope, Arg $expr, Arg $class): ?Expr {
 					$classType = $scope->getType($class->value);
-					$classNames = $classType->getObjectTypeOrClassStringObjectType()->getObjectClassNames();
+					$objectType = $classType->getObjectTypeOrClassStringObjectType();
+					if ($objectType instanceof TemplateType) {
+						return new Instanceof_($expr->value, $class->value);
+					}
+
+					$classNames = $objectType->getObjectClassNames();
 
 					if (count($classNames) !== 0) {
 						return self::implodeExpr(array_map(static fn (string $className): Expr => new Instanceof_($expr->value, new Name($className)), $classNames), BooleanOr::class);

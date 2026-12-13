@@ -66,6 +66,17 @@ class CollectionTest
 		assertType('iterable<int>', $c);
 	}
 
+	/**
+	 * @template T of object
+	 * @param list<mixed> $values
+	 * @param class-string<T> $class
+	 */
+	public function allInstancesOfGenericClass(array $values, string $class): void
+	{
+		Assert::allIsInstanceOf($values, $class);
+		assertType('list<T of object (method PHPStan\Type\WebMozartAssert\CollectionTest::allInstancesOfGenericClass(), argument)>', $values);
+	}
+
 	public function allInstanceOf(array $a, array $b, array $c, $d): void
 	{
 		Assert::allIsInstanceOf($a, stdClass::class);
