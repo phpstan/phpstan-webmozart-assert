@@ -1,8 +1,9 @@
-parameters:
-	stubFiles:
-		- stubs/Assert.stub
-
 services:
+	-
+		class: PHPStan\PhpDoc\WebMozartAssert\StubFilesExtension
+		tags:
+			- phpstan.stubFilesExtension
+
 	-
 		class: PHPStan\Type\WebMozartAssert\AssertTypeSpecifyingExtension
 		tags:

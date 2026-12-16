@@ -1,0 +1,35 @@
+<?php
+
+namespace Webmozart\Assert;
+
+class Assert
+{
+
+	/**
+	 * @psalm-pure
+	 *
+	 * @param mixed $array
+	 *
+	 * @return array<string, mixed>
+	 *
+	 * @throws InvalidArgumentException
+	 */
+	public static function isMap($array, string $message = ''): array;
+
+	/**
+	 * @psalm-pure
+	 *
+	 * @param mixed $array
+	 *
+	 * @return non-empty-array<string, mixed>
+	 *
+	 * @throws InvalidArgumentException
+	 */
+	public static function isNonEmptyMap($array, string $message = ''): array;
+
+}
+
+class InvalidArgumentException extends \InvalidArgumentException
+{
+
+}

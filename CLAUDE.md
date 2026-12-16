@@ -12,12 +12,18 @@ The extension also supports `nullOr*`, `all*`, and `allNullOr*` method prefixes,
 
 ```
 src/Type/WebMozartAssert/
-  AssertTypeSpecifyingExtension.php  # The single main extension class
+  AssertTypeSpecifyingExtension.php  # The main extension class
+src/PhpDoc/WebMozartAssert/
+  StubFilesExtension.php             # Loads the stub for the installed webmozart/assert version
 stubs/
-  Assert.stub                        # PHPStan stub for Assert methods not covered by the library's own PHPDocs
+  Assert.stub                        # isMap() and isNonEmptyMap() stub when the webmozart/assert version is unknown
+  Assert-2.0.stub                    # isMap() and isNonEmptyMap() stub for webmozart/assert 2.0
+  Assert-2.1.stub                    # isNonEmptyMap() stub for webmozart/assert 2.1+
 tests/Type/WebMozartAssert/
   AssertTypeSpecifyingExtensionTest.php          # Type inference tests
   AssertTypeSpecifyingExtensionTestBleedingEdge.php  # Type inference tests with bleeding edge config
+  CallStaticMethodsRuleTest.php                  # Argument checks of stubbed methods
+  StubFilesTest.php                              # Type inference tests of stubbed methods, by installed version
   ImpossibleCheckTypeMethodCallRuleTest.php      # Impossible check detection tests
   MethodReturnTypeRuleTest.php                   # Return type rule tests
   data/                                          # Test fixture PHP files (type.php, array.php, bug-*.php, etc.)
@@ -32,7 +38,7 @@ This extension supports **PHP 7.4+**. All code must be compatible with PHP 7.4. 
 
 ## Library Version Support
 
-The extension supports **webmozart/assert ^1.11.0 || ^2.0**. CI tests run with both `--prefer-lowest` and highest dependency versions.
+The extension supports **webmozart/assert ^1.11.0 || ^2.0**. CI tests run with both `--prefer-lowest` and highest dependency versions. Because of the PHP 7.4.6 platform, they install webmozart/assert 1.x; to test 2.x locally, set `composer config platform.php 8.2.0` and require the version.
 
 ## Development Commands
 
