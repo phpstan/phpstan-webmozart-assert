@@ -117,6 +117,10 @@ class ImpossibleCheckTypeMethodCallRuleTest extends RuleTestCase
 				'Call to static method Webmozart\Assert\Assert::implementsInterface() with \'WebmozartAssertImpossibleCheck\\\\Bar\' and \'WebmozartAssertImpossibleCheck\\\\Bar\' will always evaluate to false.',
 				134,
 			],
+			[
+				'Call to static method Webmozart\Assert\Assert::allInteger() with array<int> will always evaluate to true.',
+				179,
+			],
 		]);
 	}
 
