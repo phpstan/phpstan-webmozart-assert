@@ -47,11 +47,14 @@ use PHPStan\Type\Type;
 use PHPStan\Type\TypeCombinator;
 use ReflectionObject;
 use Traversable;
+use function array_column;
 use function array_key_exists;
 use function array_map;
 use function array_reduce;
 use function array_shift;
+use function array_slice;
 use function count;
+use function in_array;
 use function is_array;
 use function lcfirst;
 use function substr;
@@ -169,7 +172,30 @@ class AssertTypeSpecifyingExtension implements StaticMethodTypeSpecifyingExtensi
 			$specifiedTypes = $specifiedTypes->setEquality();
 		}
 
+		if (
+			in_array($staticMethodReflection->getName(), ['inArray', 'oneOf'], true)
+			&& !self::areArgsSpecified($specifiedTypes, array_slice($node->getArgs(), 0, 2))
+		) {
+			$specifiedTypes = $specifiedTypes->setRootExpr($expr);
+		}
+
 		return $specifiedTypes;
+	}
+
+	/**
+	 * @param Arg[] $args
+	 */
+	private static function areArgsSpecified(SpecifiedTypes $specifiedTypes, array $args): bool
+	{
+		$specifiedExprs = array_column($specifiedTypes->getSureTypes(), 0);
+		foreach ($args as $arg) {
+			// the items of a literal array are compared one by one, the array itself is never specified
+			if (!$arg->value instanceof Array_ && !in_array($arg->value, $specifiedExprs, true)) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**
